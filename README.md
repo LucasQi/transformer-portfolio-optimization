@@ -1,4 +1,12 @@
-# Transformer-Based Portfolio Optimization
+## Disclaimer
+
+This project was developed for academic and educational purposes only. The models, results, and portfolio allocations presented here do not constitute financial or investment advice.
+
+
+
+
+
+## Transformer-Based Portfolio Optimization
 
 A portfolio optimization project comparing an encoder-only transformer model with a classical minimum-variance baseline using historical U.S. equity-return data.
 
