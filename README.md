@@ -127,28 +127,26 @@ transformer-portfolio-optimization/
 
 This project was completed collaboratively by a five-person team as part of AMS 560 at Stony Brook University.
 
-My Contributions — Fei Qi
+### My Contributions — Fei Qi
 
 My contributions included:
 
-Configuring the Google Colab T4 GPU environment
-Assisting with implementation of the advanced transformer encoder
-Conducting background research on transformer-based portfolio optimization
-Supporting report structure and project documentation
-Participating in code review and project-status meetings
-Contributing to the final written report and presentation
+- Configuring the Google Colab T4 GPU environment
+- Assisting with implementation of the advanced transformer encoder
+- Conducting background research on transformer-based portfolio optimization
+- Supporting report structure and project documentation
+- Participating in code review and project-status meetings
+- Contributing to the final written report and presentation
 
-The project's final report specifically documents my role in configuring the T4 GPU and assisting with the advanced transformer encoder implementation.
-
-## Team Contributions
+### Team Contributions
 
 Other team members contributed to major components including:
 
-Classical minimum-variance baseline implementation
-Advanced transformer encoder development and training
-Encoder-decoder transformer baseline development
-Power BI dashboard development
-Presentation design and final project reporting
+- Classical minimum-variance baseline implementation
+- Advanced transformer encoder development and training
+- Encoder-decoder transformer baseline development
+- Power BI dashboard development
+- Presentation design and final project reporting
 
 The notebooks in this repository are cleaned versions of the collaborative project deliverables. This repository preserves the team-based nature of the original work while highlighting my documented contributions.
 
@@ -156,26 +154,26 @@ The notebooks in this repository are cleaned versions of the collaborative proje
 
 Several limitations should be considered when interpreting the results:
 
-Financial return data has a low signal-to-noise ratio
-Historical relationships may break during market regime shifts and extreme events
-Transformer performance is sensitive to hyperparameters, training configuration, and preprocessing choices
-Transformer training requires substantially more computational resources than the classical baseline
-Some learned attention patterns are difficult to interpret economically
-Historical backtest performance does not guarantee future portfolio performance
-Future Work
+- Financial return data has a low signal-to-noise ratio
+- Historical relationships may break during market regime shifts and extreme events
+- Transformer performance is sensitive to hyperparameters, training configuration, and preprocessing choices
+- Transformer training requires substantially more computational resources than the classical baseline
+- Some learned attention patterns are difficult to interpret economically
+- Historical backtest performance does not guarantee future portfolio performance
 
-## Potential extensions of this project include:
 
-Implementing strict walk-forward and forward-only evaluation
-Incorporating realistic execution assumptions
-Comparing attention-based relationships with robust covariance and shrinkage methods
-Integrating traditional financial factor models with transformer-based representations
-Performing more extensive hyperparameter and robustness analysis
-Expanding out-of-sample evaluation across additional market regimes
-Improving performance monitoring and reporting through the Power BI dashboard
-Disclaimer
+## Future Work
 
-This project was developed for academic and educational purposes only. The models, results, and portfolio allocations presented here do not constitute financial or investment advice.
+Potential extensions of this project include:
+
+- Implementing strict walk-forward and forward-only evaluation
+- Incorporating realistic execution assumptions
+- Comparing attention-based relationships with robust covariance and shrinkage methods
+- Integrating traditional financial factor models with transformer-based representations
+- Performing more extensive hyperparameter and robustness analysis
+- Expanding out-of-sample evaluation across additional market regimes
+- Improving performance monitoring and reporting through the Power BI dashboard
+7. Bottom Disclaimer
 
 ## Disclaimer
 
