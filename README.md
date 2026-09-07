@@ -2,11 +2,13 @@
 
 A portfolio optimization project comparing an encoder-only transformer model with a classical minimum-variance baseline using historical U.S. equity-return data.
 
-This project was completed as a collaborative graduate course project for **AMS 560 at Stony Brook University**. It investigates whether transformer-based self-attention can learn dynamic cross-asset relationships that improve portfolio construction relative to traditional covariance-based optimization.
+This project was completed as a collaborative graduate course project for **AMS 560 at Stony Brook University**. 
+It investigates whether transformer-based self-attention can learn dynamic cross-asset relationships that improve portfolio construction relative to traditional covariance-based optimization.
 
 ## Project Overview
 
-Classical minimum-variance portfolio optimization relies on estimated covariance matrices to model relationships among assets. While mathematically established, covariance-based approaches can be sensitive to estimation noise and may not capture nonlinear or time-varying relationships.
+Classical minimum-variance portfolio optimization relies on estimated covariance matrices to model relationships among assets.
+While mathematically established, covariance-based approaches can be sensitive to estimation noise and may not capture nonlinear or time-varying relationships.
 
 This project explores an alternative approach using an **encoder-only transformer** to learn cross-asset relationships directly from historical return data.
 
