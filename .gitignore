@@ -179,3 +179,25 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+
+# Credentials
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Licensed / local financial data
+data/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Generated Excel files
+*.xlsx
