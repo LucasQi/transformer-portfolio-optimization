@@ -173,7 +173,6 @@ Potential extensions of this project include:
 - Performing more extensive hyperparameter and robustness analysis
 - Expanding out-of-sample evaluation across additional market regimes
 - Improving performance monitoring and reporting through the Power BI dashboard
-7. Bottom Disclaimer
 
 ## Disclaimer
 
