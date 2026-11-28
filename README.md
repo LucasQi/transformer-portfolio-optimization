@@ -1,182 +1,69 @@
+# Transformer-based portfolio optimization
 
-# Transformer-Based Portfolio Optimization
+Can a Transformer use the past year of returns to choose better portfolio weights than a simple rule? This project compares cross-asset attention, minimum variance, and equal weighting on the same ten U.S. industry portfolios. It grew out of a five-person graduate project for AMS 560 at Stony Brook University.
 
-A portfolio optimization project comparing an encoder-only transformer model with a classical minimum-variance baseline using historical U.S. equity-return data.
+## What happened on unseen dates?
 
-This project was completed as a collaborative graduate course project for **AMS 560 at Stony Brook University**. 
-It investigates whether transformer-based self-attention can learn dynamic cross-asset relationships that improve portfolio construction relative to traditional covariance-based optimization.
+From January 3, 2023 through December 31, 2024, $1 grew to **$1.423 with the Transformer**, **$1.430 with equal weighting**, and **$1.239 with minimum variance**. The Transformer held each industry between 8.4% and 11.5% across the test period, close to the equal-weight allocation of 10%. Equal weighting had a slight edge in both return and Sharpe. Minimum variance had the smallest drawdown.
 
-## Project Overview
+| Strategy | Cumulative return | Annualized excess Sharpe | Maximum drawdown |
+| --- | ---: | ---: | ---: |
+| Transformer | 42.31% | 1.083 | −10.79% |
+| Minimum variance | 23.93% | 0.610 | −10.02% |
+| Equal weight | 43.00% | 1.102 | −10.69% |
 
-Classical minimum-variance portfolio optimization relies on estimated covariance matrices to model relationships among assets.
-While mathematically established, covariance-based approaches can be sensitive to estimation noise and may not capture nonlinear or time-varying relationships.
+![Growth of one dollar across 502 held-out sessions. The Transformer and equal-weight curves nearly overlap, and minimum variance finishes lower.](docs/images/public-backtest.png)
 
-This project explores an alternative approach using an **encoder-only transformer** to learn cross-asset relationships directly from historical return data.
+These are gross returns from one two-year holdout. For each day's return, the model uses data through two sessions earlier. The simulation rebalances at the intervening close. Trading costs, slippage and execution delays are excluded. [Full-precision summary](docs/public-summary.csv)
 
-The project workflow includes:
+## Reproduce the results
 
-- Historical equity-return data preparation
-- Classical minimum-variance portfolio optimization
-- Transformer-based asset relationship modeling
-- Portfolio allocation
-- Risk-adjusted performance evaluation
-- Power BI visualization
+Use Python 3.11 and a CPU. From this repository's root, run the following commands. On Windows, activate the environment with `.venv\Scripts\activate`.
 
-## Technology Stack
-
-| Technology | Purpose |
-| --- | --- |
-| Python | Data preparation, modeling, and evaluation |
-| PyTorch | Transformer implementation and training |
-| Google Colab | Collaborative model development |
-| NVIDIA T4 GPU | Accelerated transformer training |
-| WRDS / CRSP | Historical equity-return data |
-| pandas / NumPy | Data processing and numerical analysis |
-| Matplotlib | Model and portfolio visualization |
-| Power BI | Portfolio comparison dashboard |
-
-## Dataset
-
-The project uses historical equity-return data obtained through **Wharton Research Data Services (WRDS)**, primarily from the **CRSP database**.
-
-The investment universe consists of long-term Russell 1000 constituents over approximately 2019–2024.
-
-Raw WRDS/CRSP data is **not included** in this repository because of licensing restrictions.
-
-Users who wish to reproduce the data-retrieval workflow must have their own authorized WRDS access.
-
-## Methodology
-
-### 1. Minimum-Variance Baseline
-
-The baseline model follows a classical minimum-variance portfolio optimization approach.
-
-The workflow includes:
-
-1. Retrieve historical asset returns
-2. Calculate return and excess-return series
-3. Estimate the covariance matrix
-4. Solve the minimum-variance optimization problem
-5. Generate portfolio weights
-6. Evaluate portfolio performance
-
-The final project evaluation reported a baseline Sharpe ratio of approximately **0.189**.
-
-### 2. Transformer-Based Portfolio Model
-
-The transformer model uses an encoder-only architecture designed to learn relationships among financial assets.
-
-Key components include:
-
-- Continuous return-vector input projection
-- Multi-head self-attention
-- Feed-forward encoder blocks
-- Residual connections and normalization
-- Attention-derived asset similarity relationships
-- Portfolio allocation based on learned cross-asset structure
-
-The model replaces reliance on only static covariance relationships with learned, potentially nonlinear and time-varying dependencies among assets.
-
-## Reported Results
-
-The final project report and dashboard reported the following portfolio-performance comparison:
-
-| Metric | Minimum-Variance Baseline | Transformer Model |
-| --- | ---: | ---: |
-| Sharpe Ratio | 0.189 | **0.530** |
-| Cumulative Return | ~94% | **~122%** |
-| Final Portfolio Value from $1 | ~$1.94 | **~$2.22** |
-
-The final report describes the transformer model as producing stronger risk-adjusted performance and smoother allocation behavior than the classical baseline.
-
-> **Note:** These values are the metrics reported in the team's final project evaluation. Model results may vary depending on preprocessing, training configuration, evaluation period, and random initialization.
-
-## Performance Dashboard
-
-The project team developed a Power BI dashboard to compare allocation behavior and portfolio performance.
-
-![Portfolio Optimization Dashboard](docs/images/dashboard-overview.png)
-
-The dashboard visualizes:
-
-- Cumulative portfolio returns
-- Baseline portfolio holdings
-- Transformer portfolio holdings
-- Asset-level allocation weights
-- Sharpe-ratio comparison
-
-## Repository Structure
-
-```text
-transformer-portfolio-optimization/
-│
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── notebooks/
-│   ├── 01_baseline_min_variance.ipynb
-│   └── 02_transformer_portfolio.ipynb
-│
-└── docs/
-    └── images/
-        └── dashboard-overview.png
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python prepare_data.py
+python run_backtest.py
 ```
 
-## Collaboration and Contributions
+The preparation step downloads two files from the December 2024 Kenneth R. French Data Library archive. It verifies their SHA-256 checksums, reads the **value-weighted daily** industry returns and daily risk-free rate, and converts percentages to decimals. The prepared panel has 1,510 trading sessions from 2019 through 2024. Both downloads are cached under `data/archive/`. [Frozen data release](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library_202412_archive.html) · [Industry portfolio definitions](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_ind_port.html)
 
-This project was completed collaboratively by a five-person team as part of AMS 560 at Stony Brook University.
+The terminal shows the selected epoch and test results. In `results/`, open `wealth.png` for the chart or `backtest.xlsx` for the summary, monthly returns, and dated holdings for each strategy. For a numerical audit, `daily.csv` contains strategy returns and the risk-free rate, `*_weights.csv` records the allocations, and `validation.csv` reports each epoch's validation Sharpe. A new run replaces outputs in that directory. Use `--output` to save a different experiment.
 
-### My Contributions — Fei Qi
+To step through the calculations, start `python -m notebook`, then open the [minimum-variance notebook](notebooks/01_baseline_min_variance.ipynb) or the [Transformer notebook](notebooks/02_transformer_portfolio.ipynb). Both use the same functions as the command-line run. The second notebook also displays the attention paid to each industry on the first test date. Run `python -m unittest discover -s tests -v` for the regression checks.
 
-My contributions included:
+## How the comparison works
 
-- Configuring the Google Colab T4 GPU environment
-- Assisting with implementation of the advanced transformer encoder
-- Conducting background research on transformer-based portfolio optimization
-- Supporting report structure and project documentation
-- Participating in code review and project-status meetings
-- Contributing to the final written report and presentation
+| Stage | Dates | What the code does |
+| --- | --- | --- |
+| Fit | 2019–2021 | Use 252 sessions per input window. Fit on 503 target dates through December 30, 2021. Estimate covariance from all returns through that date. |
+| Select | 2022 | Choose the epoch with the highest Sharpe over 250 validation sessions ending December 29. The public run selected epoch 1 of 12. |
+| Test | 2023–2024 | Freeze model parameters. For each target day t, use 252 returns through t−2, rebalance at the close of t−1, and earn the close-to-close return ending on t. |
 
-### Team Contributions
+The last trading day before each new split is reserved for its first execution. This keeps the final fitting and validation observations available before the first trade they inform.
 
-Other team members contributed to major components including:
+- **Transformer.** Each industry is one token with a 252-return history. Two encoder layers (width 32, two attention heads each) share information across assets. A shared allocation head and softmax produce weights. Training uses seed 42, chronological mini-batches, excess-return Sharpe, and penalties for changes in target weights and concentration. The encoder stays frozen for the first two epochs of the default run. Since validation selected epoch 1, the published checkpoint uses a trained allocation head over the seeded encoder. `--objective cvar` selects an alternative downside-risk training objective.
+- **Minimum variance.** The optimizer minimizes estimated portfolio variance with nonnegative weights summing to one. It holds those target weights fixed throughout evaluation. Equal weighting rebalances to 10% per industry.
+- **Accounting.** Each day's portfolio return is the weighted sum of that day's asset returns. The monthly series compounds those daily returns. Annualized excess Sharpe is the daily mean of portfolio return minus the daily risk-free rate, divided by the sample standard deviation of those excess returns and multiplied by √252. Drawdown includes the initial $1 as a possible peak.
 
-- Classical minimum-variance baseline implementation
-- Advanced transformer encoder development and training
-- Encoder-decoder transformer baseline development
-- Power BI dashboard development
-- Presentation design and final project reporting
+## Use other returns
 
-The notebooks in this repository are cleaned versions of the collaborative project deliverables. This repository preserves the team-based nature of the original work while highlighting my documented contributions.
+For a complete daily panel, run `python run_backtest.py --data data/my_returns.csv --output results/custom`. Supply a unique ascending ISO `date`, daily decimal `rf`, and one decimal total-return column per asset. With a different history, use `--validation-start`, `--test-start`, and `--window` to define the chronological splits. Each split needs at least two target sessions after accounting for warm-up and the execution gaps.
 
-## Limitations
+With authorized WRDS access, install `python -m pip install wrds==3.4.0` and run `python prepare_data.py --permnos 10107 14593` (example identifiers). This path requests CRSP daily stock returns from `crsp.dsf_v2` and aligns them to the 2019–2024 risk-free calendar. Run `python run_backtest.py --data data/wrds.csv --output results/wrds` to evaluate that panel. Select the universe using information available at the intended start date. The loader flags missing histories. A changing constituent universe or delisting strategy requires an explicit holdings and cash policy. Raw licensed data stays local.
 
-Several limitations should be considered when interpreting the results:
+## Original course project
 
-- Financial return data has a low signal-to-noise ratio
-- Historical relationships may break during market regime shifts and extreme events
-- Transformer performance is sensitive to hyperparameters, training configuration, and preprocessing choices
-- Transformer training requires substantially more computational resources than the classical baseline
-- Some learned attention patterns are difficult to interpret economically
-- Historical backtest performance does not guarantee future portfolio performance
+The team developed the stock-level models in Google Colab and presented its results in Power BI. The public industry experiment above uses different assets, dates, and evaluation rules. The original baseline and Transformer notebooks used different Sharpe conventions, and the Transformer spreadsheet applied the final allocation to earlier dates. Those historical dashboard figures should be read in that context. [Original course notebooks](https://github.com/LucasQi/transformer-portfolio-optimization/tree/43d6fcc41071f64b4eb40ed8d76aee92a4a00059/notebooks)
 
+<details>
+<summary>View the team's original Power BI dashboard</summary>
 
-## Future Work
+![Original course dashboard showing stock holdings and the team's historical portfolio comparison](docs/images/dashboard-overview.png)
 
-Potential extensions of this project include:
+</details>
 
-- Implementing strict walk-forward and forward-only evaluation
-- Incorporating realistic execution assumptions
-- Comparing attention-based relationships with robust covariance and shrinkage methods
-- Integrating traditional financial factor models with transformer-based representations
-- Performing more extensive hyperparameter and robustness analysis
-- Expanding out-of-sample evaluation across additional market regimes
-- Improving performance monitoring and reporting through the Power BI dashboard
-
-## Disclaimer
-
-This project was developed for academic and educational purposes only. The models, results, and portfolio allocations presented here do not constitute financial or investment advice.
-
-
+**Fei Qi** configured the Colab T4 environment, assisted with the advanced Transformer encoder, conducted background research, and contributed to code review, project meetings, report structure, the final report, and the presentation. Other team members contributed the minimum-variance baseline, encoder development and training, the encoder-decoder baseline, the Power BI dashboard, presentation design, and final reporting.
 
