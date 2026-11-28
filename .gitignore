@@ -201,3 +201,6 @@ data/
 
 # Generated Excel files
 *.xlsx
+
+# Local backtest outputs
+/results/
